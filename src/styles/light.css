@@ -32,7 +32,20 @@
 }
 
 :root[data-theme="light"] .nav__pill-glass.glass-liquid {
-  background: linear-gradient(145deg, rgba(214, 214, 193, 0.94), rgba(179, 187, 168, 0.93));
+  background: linear-gradient(155deg, rgba(239, 232, 213, 0.36), rgba(194, 204, 183, 0.24));
+  border-color: rgba(48, 62, 51, 0.16);
+  backdrop-filter: blur(8px) saturate(0.95);
+  -webkit-backdrop-filter: blur(8px) saturate(0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 237, 0.34), 0 3px 12px rgba(34, 45, 38, 0.07);
+}
+
+:root[data-theme="light"] .nav__links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+:root[data-theme="light"] :is(.about__p, .hero__subtext, .services__primary-desc, .services__row-desc, .contact__subheading, .work__lightbox-info p) {
+  font-weight: 500;
 }
 
 :root[data-theme="light"] :is(.btn-ghost, .nav__theme):hover {

@@ -55,9 +55,9 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --ink: #e7dfce;
-  --paper: #202e29;
-  --paper-dim: #35453e;
-  --paper-faint: #435149;
+  --paper: #101512;
+  --paper-dim: #191d1a;
+  --paper-faint: #2c322e;
   --gold: #b58a3e;
   --gold-light: #6d3d1f;
   --sapphire-light: #335849;
