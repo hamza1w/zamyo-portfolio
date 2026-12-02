@@ -62,7 +62,14 @@
 }
 
 :root[data-theme="light"] .section-label {
+  font-weight: 800;
+  font-size: clamp(1rem, 0.93rem + 0.3vw, 1.18rem);
   color: #a13742;
+}
+
+:root[data-theme="light"] .section-label::before {
+  background: currentColor;
+  box-shadow: none;
 }
 
 :root[data-theme="light"] .hero__glow {

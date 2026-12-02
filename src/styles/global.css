@@ -132,10 +132,10 @@ ul {
 
 .section-label {
   font-family: var(--font-body);
-  font-weight: 800;
-  font-size: clamp(1rem, 0.93rem + 0.3vw, 1.18rem);
+  font-weight: 700;
+  font-size: 0.8rem;
   letter-spacing: 0.02em;
-  color: #ffa49c;
+  color: var(--gold-light);
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -147,7 +147,8 @@ ul {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--gold);
+  box-shadow: 0 0 10px 1px rgba(201, 162, 39, 0.6);
 }
 
 /* ---- Glass panel (cards, popups, forms) ---- */
