@@ -2,8 +2,7 @@
    MOBILE OVERRIDES
    --------------------------------------------------------------------------
    Everything in this file lives inside a max-width media query, so nothing
-   here can affect the desktop layout. It is imported LAST in main.jsx so it
-   always wins over the component stylesheets.
+   here can affect the desktop layout. It is imported after component styles.
 
    Breakpoints match the rest of the site:
      900px  tablets and phones: light background, no blur, lighter effects
@@ -240,6 +239,13 @@
     gap: 0.35rem;
   }
 
+  .nav .nav__theme {
+    position: absolute;
+    inset-inline-start: var(--gutter);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
   .nav .nav__lang {
     min-height: 38px;
     display: inline-flex;
@@ -301,6 +307,26 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav .nav__inner {
+    --gutter: 0.75rem;
+  }
+
+  .nav .nav__mark.nav__pill {
+    padding-inline: 0.15rem;
+    font-size: 1.2rem;
+  }
+
+  .nav .nav__actions {
+    gap: 0;
+  }
+
+  .nav .nav__lang {
+    padding-inline: 0.45rem;
+    font-size: 0.78rem;
   }
 }
 

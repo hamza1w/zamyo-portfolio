@@ -36,7 +36,15 @@
    wins regardless of whether the item lands on an odd or even slot. */
 .marquee__item.marquee__item--special {
   color: var(--gold-light);
-  text-shadow: 0 0 14px rgba(233, 199, 101, 0.55), 0 0 20px rgba(201, 162, 39, 0.25);
+  text-shadow:
+    -2px 0 5px rgba(95, 225, 207, 0.55),
+    2px 1px 7px rgba(246, 135, 199, 0.52);
+}
+
+:root[data-theme="light"] .marquee__item--special {
+  text-shadow:
+    -2px 0 4px rgba(27, 147, 137, 0.46),
+    2px 1px 6px rgba(193, 64, 131, 0.42);
 }
 
 .marquee__track--reverse {

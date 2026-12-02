@@ -282,6 +282,8 @@ export const ui = {
   closeMenu: { en: "Close menu", ar: "إغلاق القائمة" },
   closeProject: { en: "Close project", ar: "إغلاق المشروع" },
   languageToggle: { en: "العربية", ar: "English" },
+  switchToLight: { en: "Switch to light mode", ar: "التبديل إلى الوضع الفاتح" },
+  switchToDark: { en: "Switch to dark mode", ar: "التبديل إلى الوضع الداكن" },
 };
 
 export const seo = {

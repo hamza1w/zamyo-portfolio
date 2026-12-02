@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,6 +7,16 @@
     <title>ZAMYO — Video Editor &amp; Content Creator</title>
     <meta name="description" content="ZAMYO is a video editor and content creator specializing in short-form video, brand content, and full production for social media. Based in Iraq, working worldwide." />
     <meta name="theme-color" content="#0A0B0E" />
+    <script>
+      try {
+        if (localStorage.getItem("zamyo-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.querySelector('meta[name="theme-color"]').content = "#e7dfce";
+        }
+      } catch {
+        // The default theme is still available when storage is unavailable.
+      }
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

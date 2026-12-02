@@ -11,3 +11,7 @@
   width: 100% !important;
   height: 100% !important;
 }
+
+:root[data-theme="light"] .scene3d {
+  opacity: 0.3;
+}

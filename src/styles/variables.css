@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   /* ---- Color: base (cooler, blue-black rather than neutral) ---- */
   --ink: #070a10;
   --ink-2: #0c1119;
@@ -49,6 +50,20 @@
   --dur-fast: 220ms;
   --dur-med: 480ms;
   --dur-slow: 900ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #e7dfce;
+  --paper: #202e29;
+  --paper-dim: #35453e;
+  --paper-faint: #435149;
+  --gold: #b58a3e;
+  --gold-light: #6d3d1f;
+  --sapphire-light: #335849;
+  --glass-fill: rgba(232, 224, 206, 0.9);
+  --glass-border: rgba(54, 66, 52, 0.29);
+  --glass-border-gold: rgba(139, 97, 29, 0.55);
 }
 
 /* ---- Arabic type: swap both display and body fonts at once when the

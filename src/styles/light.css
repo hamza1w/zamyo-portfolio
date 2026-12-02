@@ -1,0 +1,141 @@
+:root[data-theme="light"] .app-bg {
+  background:
+    radial-gradient(ellipse 72% 65% at 100% 0%, #c8d2be, transparent 74%),
+    radial-gradient(ellipse 65% 48% at 0% 100%, #e8cba8, transparent 72%),
+    var(--ink);
+}
+
+:root[data-theme="light"] .app-bg::before,
+:root[data-theme="light"] .app-bg::after {
+  display: none;
+}
+
+:root[data-theme="light"] :is(.glass, .glass-liquid, .glass-edge, .btn-ghost) {
+  background: linear-gradient(145deg, rgba(70, 85, 71, 0.12), rgba(56, 71, 62, 0.21));
+  border-color: rgba(50, 65, 54, 0.26);
+  border-top-color: rgba(255, 249, 225, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 247, 222, 0.25),
+    inset 0 -6px 14px -12px rgba(32, 48, 37, 0.45),
+    0 8px 20px -14px rgba(32, 48, 37, 0.38);
+}
+
+:root[data-theme="light"] .glass-liquid {
+  background: linear-gradient(120deg, rgba(77, 92, 78, 0.21), rgba(56, 71, 62, 0.29));
+}
+
+:root[data-theme="light"] :is(.glass, .glass-liquid, .glass-edge, .btn-ghost)::before {
+  opacity: 0.45;
+}
+
+:root[data-theme="light"] .glass-liquid::after {
+  opacity: 0.13;
+}
+
+:root[data-theme="light"] .nav__pill-glass.glass-liquid {
+  background: linear-gradient(145deg, rgba(214, 214, 193, 0.94), rgba(179, 187, 168, 0.93));
+}
+
+:root[data-theme="light"] :is(.btn-ghost, .nav__theme):hover {
+  border-color: var(--glass-border-gold);
+}
+
+:root[data-theme="light"] .btn-primary {
+  background: linear-gradient(180deg, #365345, #263e34);
+  color: #faf1df;
+}
+
+:root[data-theme="light"] :is(.nav__mark, .nav__links) {
+  text-shadow: none;
+}
+
+:root[data-theme="light"] .section-label {
+  color: #a13742;
+}
+
+:root[data-theme="light"] .hero__glow {
+  background: radial-gradient(closest-side, rgba(118, 139, 103, 0.25), transparent 78%);
+}
+
+:root[data-theme="light"] :is(.hero__portrait, .work__media) {
+  border-color: var(--glass-border);
+}
+
+:root[data-theme="light"] .hero__portrait {
+  box-shadow: 0 16px 42px -18px rgba(35, 54, 76, 0.38);
+}
+
+:root[data-theme="light"] .frame-corners {
+  color: #e9c765;
+}
+
+:root[data-theme="light"] .media-image__placeholder {
+  background: linear-gradient(155deg, #ece2d0, #ced4c4);
+}
+
+:root[data-theme="light"] .media-image__placeholder span {
+  background: var(--glass-fill);
+}
+
+:root[data-theme="light"] .showreel__play,
+:root[data-theme="light"] .work__close {
+  background: rgba(10, 11, 14, 0.76);
+}
+
+:root[data-theme="light"] .showreel__play:hover {
+  background: rgba(10, 11, 14, 0.9);
+}
+
+:root[data-theme="light"] :is(.showreel__play, .work__close):focus-visible {
+  outline-color: #e9c765;
+}
+
+:root[data-theme="light"] .work__note {
+  color: var(--paper-dim);
+  text-shadow: none;
+}
+
+:root[data-theme="light"] :is(.work__lightbox-panel.glass, .nav__sheet.glass) {
+  background: var(--ink);
+}
+
+:root[data-theme="light"] .contact__field :is(input, textarea) {
+  background: rgba(243, 235, 216, 0.45);
+  border-color: #788375;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .contact__field :is(input, textarea):focus {
+  border-color: var(--gold-light);
+}
+
+:root[data-theme="light"] .contact__field :is(input, textarea)::placeholder {
+  color: var(--paper-faint);
+}
+
+@media (max-width: 900px) {
+  :root[data-theme="light"] .app-bg {
+    background:
+      radial-gradient(135% 48% at 50% -6%, #c6d1bb, transparent 76%),
+      var(--ink);
+  }
+
+  :root[data-theme="light"] .app-bg::before {
+    display: block;
+    background-image: radial-gradient(rgba(62, 95, 128, 0.18) 1px, transparent 1.4px);
+  }
+}
+
+:root[data-theme="light"] .hero__line:last-child {
+  color: #375a46;
+}
+
+:root[data-theme="light"] .showreel__frame {
+  background: #18231e;
+}
+
+@media (max-width: 860px) {
+  :root[data-theme="light"] .nav.nav--scrolled {
+    background: var(--ink);
+    box-shadow: 0 1px 0 var(--glass-border), 0 10px 24px -18px rgba(35, 54, 76, 0.36);
+  }
+}

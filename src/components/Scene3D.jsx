@@ -9,7 +9,7 @@ import "./Scene3D.css";
  * document.scrollHeight) so new ones keep scrolling into view the whole
  * way down. Placement uses simple rejection sampling so instances don't
  * clip through each other. Distance fog fades the further-back, smaller
- * objects toward near-black for a depth cue — a true post-process blur
+ * objects toward the page background for a depth cue — a true post-process blur
  * (BokehPass) was tried here but it forces the canvas fully opaque and
  * wipes out the transparent background behind it, so fog is the fix that
  * keeps transparency intact while still reading as "further = less
@@ -20,9 +20,32 @@ import "./Scene3D.css";
  * for recognizable surface detail — no external image assets.
  */
 
-const GOLD_LIGHT = 0xc9a227;
-const SAPPHIRE_LIGHT = 0x7cbadf;
-const OBJECT_TONE = 0x3e6e86;
+const SCENE_PALETTES = {
+  dark: {
+    fog: 0x070a10,
+    ambient: 0x30373f,
+    ambientIntensity: 1.1,
+    key: 0xc9a227,
+    rim: 0x7cbadf,
+    body: 0x3e6e86,
+    bodyMetalness: 0.8,
+    accent: 0x1b222c,
+    accentMetalness: 0.9,
+    glass: 0x0d1016,
+  },
+  light: {
+    fog: 0xe7dfce,
+    ambient: 0xffead0,
+    ambientIntensity: 1.85,
+    key: 0xffecd3,
+    rim: 0xb6c8b9,
+    body: 0x829589,
+    bodyMetalness: 0.38,
+    accent: 0x546e60,
+    accentMetalness: 0.55,
+    glass: 0x344b63,
+  },
+};
 
 function makeNoiseTexture() {
   const size = 256;
@@ -298,8 +321,9 @@ function makeWaveform(material) {
   return g;
 }
 
-export default function Scene3D() {
+export default function Scene3D({ theme }) {
   const mountRef = useRef(null);
+  const updatePaletteRef = useRef(null);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -315,9 +339,7 @@ export default function Scene3D() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const scene = new THREE.Scene();
-    // Fades far objects toward the page's own near-black as a depth cue —
-    // works with a transparent canvas, unlike a post-process blur pass.
-    scene.fog = new THREE.Fog(0x070a10, 9, 24);
+    scene.fog = new THREE.Fog(0xffffff, 9, 24);
     const camera = new THREE.PerspectiveCamera(42, mount.clientWidth / mount.clientHeight, 0.1, 100);
     camera.position.set(0, 0, 13);
 
@@ -325,11 +347,12 @@ export default function Scene3D() {
     renderer.setSize(mount.clientWidth, mount.clientHeight);
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0x30373f, 1.1));
-    const key = new THREE.PointLight(GOLD_LIGHT, 60, 50);
+    const ambient = new THREE.AmbientLight();
+    scene.add(ambient);
+    const key = new THREE.PointLight(0xffffff, 60, 50);
     key.position.set(-7, 5, 9);
     scene.add(key);
-    const rim = new THREE.PointLight(SAPPHIRE_LIGHT, 22, 45);
+    const rim = new THREE.PointLight(0xffffff, 22, 45);
     rim.position.set(7, -4, 8);
     scene.add(rim);
     const fill = new THREE.PointLight(0xffffff, 6, 45);
@@ -338,24 +361,18 @@ export default function Scene3D() {
 
     const bumpTex = makeNoiseTexture();
     const material = new THREE.MeshStandardMaterial({
-      color: OBJECT_TONE,
-      metalness: 0.8,
       roughness: 0.38,
       bumpMap: bumpTex,
       bumpScale: 0.03,
     });
     const accentMaterial = new THREE.MeshStandardMaterial({
-      color: 0x1b222c,
-      metalness: 0.9,
       roughness: 0.22,
       bumpMap: bumpTex,
       bumpScale: 0.02,
     });
     const glassMaterial = new THREE.MeshStandardMaterial({
-      color: 0x0d1016,
       metalness: 0.15,
       roughness: 0.06,
-      emissive: SAPPHIRE_LIGHT,
       emissiveIntensity: 0.18,
     });
     const clapperTex = makeClapperTexture();
@@ -372,6 +389,7 @@ export default function Scene3D() {
     ];
 
     const scrollMultiplier = 0.0028;
+    let scrollY = window.scrollY;
     const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
     const travelRange = maxScroll * scrollMultiplier;
 
@@ -432,7 +450,7 @@ export default function Scene3D() {
       x = bestCandidate.x;
       spreadY = bestCandidate.spreadY;
 
-      mesh.position.set(x, spreadY, z);
+      mesh.position.set(x, spreadY + scrollY * scrollMultiplier * depthFactor, z);
       mesh.scale.setScalar(baseScale);
       mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
 
@@ -450,7 +468,6 @@ export default function Scene3D() {
 
     const pointer = { x: 0, y: 0 };
     const targetRotation = { x: 0, y: 0 };
-    let scrollY = window.scrollY;
 
     const onPointerMove = (e) => {
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -498,13 +515,26 @@ export default function Scene3D() {
       frameId = requestAnimationFrame(loop);
     }
 
-    if (reducedMotion) {
-      render();
-    } else {
-      loop();
-    }
+    updatePaletteRef.current = (nextTheme) => {
+      const palette = SCENE_PALETTES[nextTheme];
+      scene.fog.color.setHex(palette.fog);
+      ambient.color.setHex(palette.ambient);
+      ambient.intensity = palette.ambientIntensity;
+      key.color.setHex(palette.key);
+      rim.color.setHex(palette.rim);
+      material.color.setHex(palette.body);
+      material.metalness = palette.bodyMetalness;
+      accentMaterial.color.setHex(palette.accent);
+      accentMaterial.metalness = palette.accentMetalness;
+      glassMaterial.color.setHex(palette.glass);
+      glassMaterial.emissive.setHex(palette.rim);
+      renderer.render(scene, camera);
+    };
+
+    if (!reducedMotion) frameId = requestAnimationFrame(loop);
 
     return () => {
+      updatePaletteRef.current = null;
       cancelAnimationFrame(frameId);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", onScroll);
@@ -525,6 +555,10 @@ export default function Scene3D() {
       if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
     };
   }, []);
+
+  useEffect(() => {
+    updatePaletteRef.current?.(theme);
+  }, [theme]);
 
   return <div className="scene3d" ref={mountRef} aria-hidden="true" />;
 }

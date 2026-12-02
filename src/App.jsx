@@ -17,9 +17,9 @@ import { useLanguage } from "./context/LanguageContext.jsx";
 const Scene3D = lazy(() => import("./components/Scene3D"));
 
 // Phones and small tablets skip the 3D scene entirely (the three.js chunk is
-// never downloaded) and use the light CSS background in mobile.css instead.
-// Same breakpoint as the mobile styles. Desktop is unchanged.
+// never downloaded) and use the CSS background in mobile.css instead.
 const MOBILE_QUERY = "(max-width: 900px)";
+const THEME_COLORS = { dark: "#0A0B0E", light: "#e7dfce" };
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(
@@ -44,17 +44,33 @@ function useIsMobile() {
 export default function App() {
   const { lang } = useLanguage();
   const isMobile = useIsMobile();
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.dataset.theme === "light" ? "light" : "dark"
+  );
+
+  function toggleTheme() {
+    const next = theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]').content = THEME_COLORS[next];
+    setTheme(next);
+
+    try {
+      window.localStorage.setItem("zamyo-theme", next);
+    } catch {
+      // The current page can still use the selected theme.
+    }
+  }
 
   return (
     <>
       <div className="app-bg" aria-hidden="true" />
       {!isMobile && (
         <Suspense fallback={null}>
-          <Scene3D />
+          <Scene3D theme={theme} />
         </Suspense>
       )}
       <div className="site-content">
-        <Nav />
+        <Nav theme={theme} onToggleTheme={toggleTheme} />
         <main>
           <Hero />
           <Showreel />
