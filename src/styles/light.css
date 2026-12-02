@@ -146,7 +146,7 @@
 }
 
 :root[data-theme="light"] .hero__line:last-child {
-  color: #375a46;
+  color: #000;
 }
 
 :root[data-theme="light"] .showreel__frame {
